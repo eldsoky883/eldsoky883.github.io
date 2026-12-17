@@ -1195,6 +1195,33 @@
         break-inside: avoid;
       }
     }
+  
+    .flow { list-style:none; margin:0; padding:0; counter-reset:flow; }
+    .flow-step { counter-increment:flow; position:relative; display:grid; grid-template-columns:1fr 1fr; gap:32px; padding-block:0 36px; padding-inline-start:64px; }
+    .flow-step::before { content:counter(flow); position:absolute; inset-inline-start:0; top:0; width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--accent-amber); border-radius:50%; color:var(--accent-amber); font-family:var(--font-mono); }
+    .flow-step:not(:last-child)::after { content:""; position:absolute; inset-inline-start:18px; top:42px; bottom:6px; width:1px; background:var(--border-strong); }
+    .flow-step h3 { margin:6px 0 8px; font-size:1.1rem; }
+    .flow-step p { margin:0; color:var(--ink-muted); line-height:1.7; font-size:.92rem; }
+    .flow-tools { display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; padding-top:8px; }
+    @media (max-width:760px) { .flow-step { grid-template-columns:1fr; gap:8px; padding-inline-start:52px; } }
+  
+    /* reports as a spaced list */
+    @media screen {
+    #reports .table-wrap { border:0; background:none; overflow:visible; }
+    #reports .reports-table, #reports .reports-table tbody { display:block; width:100%; min-width:0; }
+    #reports .reports-table thead { display:none; }
+    #reports .reports-table tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:20px 22px; margin-bottom:14px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-lg); cursor:pointer; }
+    #reports .reports-table tbody tr:hover { border-color:var(--accent-amber); }
+    #reports .reports-table td { display:block; padding:0; border:0; }
+    #reports .reports-table td:nth-child(3) { order:-1; flex:0 0 100%; font-size:1.02rem; line-height:1.6; }
+    #reports .reports-table td:nth-child(5) { margin-inline-start:auto; }
+    #reports .reports-table td[colspan] { order:0; }
+    }
+  
+    .status-pill { display:inline-flex; align-items:center; gap:10px; padding:7px 12px; margin-bottom:22px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel); font-family:var(--font-mono); font-size:.76rem; color:var(--ink-muted); }
+    .status-dot { width:8px; height:8px; flex-shrink:0; border-radius:50%; background:var(--accent-emerald); box-shadow:0 0 8px var(--accent-emerald); }
+    .hero-headline { font-size:clamp(2.3rem,6vw,3.8rem); font-weight:700; line-height:1.15; }
+    .hero-roles { display:block; margin-top:6px; font-family:var(--font-mono); font-size:clamp(.82rem,1.4vw,.98rem); font-weight:600; line-height:1.6; color:var(--accent-amber); }
   </style>
 </head>
 <body>
@@ -1242,14 +1269,15 @@
          ===================================================================== -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">
-          <span class="amber-dot" aria-hidden="true"></span>
-          <span dir="ltr">ELDSOKY.<span class="brand-sec">SEC</span> // DEFENSIVE SECURITY PORTFOLIO</span>
+        <div class="status-pill" dir="ltr">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>STATUS // AVAILABLE FOR SOC TIER 1 &amp; IR ROLES</span>
         </div>
 
         <h1 class="hero-headline">
-          <span data-i18n="hero_name">Mohamed Eldsoky Farouk</span>
-          <span class="hero-role" data-i18n="hero_role">Defensive Security Researcher &amp; SOC Lab Engineer</span>
+          <span data-i18n="hero_name">Mohamed Eldsoky</span>
+          <span class="hero-role" data-i18n="hero_role">Defensive Security Researcher</span>
+          <span class="hero-roles" dir="ltr">SOC Analyst · Incident Response · Detection Engineering</span>
         </h1>
 
         <p class="hero-copy" data-i18n="hero_copy">
@@ -1358,7 +1386,6 @@
           <div class="filter-group" id="reportFilters">
             <button class="filter-btn active" data-rfilter="all" data-i18n="f_all">All</button>
             <button class="filter-btn" data-rfilter="Threat Intel">Threat Intel</button>
-            <button class="filter-btn" data-rfilter="SIEM & Detection">SIEM &amp; Detection</button>
             <button class="filter-btn" data-rfilter="DFIR / PCAP">DFIR / PCAP</button>
             <button class="filter-btn" data-rfilter="Architecture">Architecture</button>
           </div>
@@ -1396,58 +1423,24 @@
           <h2 class="section-title" data-i18n="stack_title">Research Workflow &amp; Technical Arsenal</h2>
         </div>
 
-        <div class="method-grid">
-          <article class="method-card">
-            <span class="method-step">01 //</span>
-            <h3 class="method-title" data-i18n="m1_t">Simulate &amp; Capture</h3>
-            <p class="method-desc" data-i18n="m1_d">Reproduce realistic adversarial techniques in isolated labs and capture full packet, process, and authentication telemetry.</p>
-          </article>
-          <article class="method-card">
-            <span class="method-step">02 //</span>
-            <h3 class="method-title" data-i18n="m2_t">Triage &amp; Enrich</h3>
-            <p class="method-desc" data-i18n="m2_d">Correlate alerts, extract defanged IOCs, verify hashes, and separate CDN proxies from origin attacker infrastructure.</p>
-          </article>
-          <article class="method-card">
-            <span class="method-step">03 //</span>
-            <h3 class="method-title" data-i18n="m3_t">Engineer Detections</h3>
-            <p class="method-desc" data-i18n="m3_d">Write high-signal Wazuh XML rules, Splunk SPL alerts, and QRadar AQL queries mapped directly to MITRE ATT&amp;CK.</p>
-          </article>
-          <article class="method-card">
-            <span class="method-step">04 //</span>
-            <h3 class="method-title" data-i18n="m4_t">Automate &amp; Document</h3>
-            <p class="method-desc" data-i18n="m4_d">Build automated active-response playbooks and publish reproducible dossiers for defensive teams.</p>
-          </article>
-        </div>
-
-        <div class="stack-grid">
-          <div class="stack-panel">
-            <h3 class="stack-head" data-i18n="st_1">SIEM &amp; Log Correlation</h3>
-            <div class="tags-row">
-              <span class="tag">Wazuh</span><span class="tag">Splunk Enterprise</span><span class="tag">IBM QRadar</span><span class="tag">FortiSIEM</span><span class="tag">Sysmon</span>
-            </div>
-          </div>
-
-          <div class="stack-panel">
-            <h3 class="stack-head" data-i18n="st_2">Network &amp; Traffic Forensics</h3>
-            <div class="tags-row">
-              <span class="tag">Wireshark</span><span class="tag">NetworkMiner</span><span class="tag">Scapy</span><span class="tag">Snort</span><span class="tag">Suricata</span><span class="tag">Nmap</span>
-            </div>
-          </div>
-
-          <div class="stack-panel">
-            <h3 class="stack-head" data-i18n="st_3">Malware Analysis &amp; CTI</h3>
-            <div class="tags-row">
-              <span class="tag">ANY.RUN</span><span class="tag">VirusTotal</span><span class="tag">AbuseIPDB API</span><span class="tag">AlienVault OTX</span><span class="tag">MISP</span><span class="tag">GoPhish</span>
-            </div>
-          </div>
-
-          <div class="stack-panel">
-            <h3 class="stack-head" data-i18n="st_4">Automation &amp; OS Internals</h3>
-            <div class="tags-row">
-              <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">NIST SP 800-61</span>
-            </div>
-          </div>
-        </div>
+        <ol class="flow">
+          <li class="flow-step">
+            <div><h3 data-i18n="m1_t">Simulate &amp; Capture</h3><p data-i18n="m1_d">Reproduce realistic adversarial techniques in isolated labs and capture full packet, process, and authentication telemetry.</p></div>
+            <div class="flow-tools" dir="ltr"><span class="tag">Wireshark</span><span class="tag">NetworkMiner</span><span class="tag">Scapy</span><span class="tag">Nmap</span><span class="tag">Sysmon</span><span class="tag">GoPhish</span><span class="tag">Linux</span><span class="tag">Windows Server</span></div>
+          </li>
+          <li class="flow-step">
+            <div><h3 data-i18n="m2_t">Triage &amp; Enrich</h3><p data-i18n="m2_d">Correlate alerts, extract defanged IOCs, verify hashes, and separate CDN proxies from origin attacker infrastructure.</p></div>
+            <div class="flow-tools" dir="ltr"><span class="tag">VirusTotal</span><span class="tag">ANY.RUN</span><span class="tag">AbuseIPDB API</span><span class="tag">AlienVault OTX</span><span class="tag">MISP</span></div>
+          </li>
+          <li class="flow-step">
+            <div><h3 data-i18n="m3_t">Engineer Detections</h3><p data-i18n="m3_d">Write high-signal Wazuh XML rules, Splunk SPL alerts, and QRadar AQL queries mapped directly to MITRE ATT&amp;CK.</p></div>
+            <div class="flow-tools" dir="ltr"><span class="tag">Wazuh</span><span class="tag">Splunk Enterprise</span><span class="tag">IBM QRadar</span><span class="tag">FortiSIEM</span><span class="tag">Snort</span><span class="tag">Suricata</span><span class="tag">MITRE ATT&amp;CK</span></div>
+          </li>
+          <li class="flow-step">
+            <div><h3 data-i18n="m4_t">Automate &amp; Document</h3><p data-i18n="m4_d">Build automated active-response playbooks and publish reproducible dossiers for defensive teams.</p></div>
+            <div class="flow-tools" dir="ltr"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">NIST SP 800-61</span></div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1586,8 +1579,8 @@
           nav_reports: 'Reports & CTI',
           nav_stack: 'Stack & Method',
           nav_contact: 'Contact',
-          hero_name: 'Mohamed Eldsoky Farouk',
-          hero_role: 'Defensive Security Researcher & SOC Lab Engineer',
+          hero_name: 'Mohamed Eldsoky',
+          hero_role: 'Defensive Security Researcher',
           hero_copy: 'Building autonomous detection & response labs, reverse-engineering attack traffic and malware behavior, writing custom SIEM rules, and publishing structured Threat Intelligence & DFIR investigations.',
           cta_reports: 'Explore Reports',
           cta_projects: 'View Labs & Code',
@@ -1639,8 +1632,8 @@
           nav_reports: 'التقارير و CTI',
           nav_stack: 'الأدوات والمنهجية',
           nav_contact: 'تواصل',
-          hero_name: 'محمد الدسوقي فاروق',
-          hero_role: 'باحث أمن دفاعي ومهندس مختبرات SOC',
+          hero_name: 'محمد الدسوقي',
+          hero_role: 'باحث أمن دفاعي',
           hero_copy: 'بناء مختبرات كشف واستجابة آلية، تحليل حركة الشبكة وسلوك البرمجيات الخبيثة، تطوير قواعد SIEM مخصصة، ونشر تحقيقات استخبارات التهديدات والتحقيق الجنائي الرقمي.',
           cta_reports: 'استكشف التقارير',
           cta_projects: 'المختبرات والأكواد',
@@ -1891,11 +1884,11 @@ LIMIT 100</pre>
               <pre>ssl.cert.subject.cn:"dinaxymon.mom" -org:"Cloudflare" -org:"DDoS-Guard"</pre>
             </div>
           `
-        }
+        },
       ];
 
       /* -------------------------------------------------------------------
-         REPORTS & ADVISORIES DATA (8 ENTRIES)
+         REPORTS & ADVISORIES DATA 
          ------------------------------------------------------------------- */
       const REPORTS = [
         {
@@ -1907,30 +1900,27 @@ LIMIT 100</pre>
           tlp: 'TLP:CLEAR',
           severity: '100/100 High',
           url: '',
-          html: `
-            <p>Active threat intelligence advisory documenting a cracked-game stealer distribution campaign delivering <code>.\\Setup.exe</code> (<code>trojan.wingo/stealer</code>). Observed IPs resolve to <code>DDoS-Guard</code> / <code>Cloudflare</code> reverse proxies — pivot via SSL certificate CN rather than blocking shared CDN IPs directly.</p>
-            <div>
-              <h4>Defanged Indicators of Compromise</h4>
-              <div class="ioc-wrap">
-                <table class="ioc-table">
-                  <thead><tr><th>Type</th><th>Role</th><th>Value (Defanged)</th><th>Copy</th></tr></thead>
-                  <tbody>
-                    <tr><td>SHA-256</td><td>.\\Setup.exe</td><td style="word-break:break-all;">9BC9C1532475AB6CF77DA13EB18DF119AF342B99A3BC8D49390EE20BBC5B8F2D</td><td><button class="ctrl-btn copy-btn" data-copy="9BC9C1532475AB6CF77DA13EB18DF119AF342B99A3BC8D49390EE20BBC5B8F2D">Copy</button></td></tr>
-                    <tr><td>Domain</td><td>Delivery / Redirector</td><td>ctom42[.]tattoo</td><td><button class="ctrl-btn copy-btn" data-copy="ctom42[.]tattoo">Copy</button></td></tr>
-                    <tr><td>Domain</td><td>C2 / Payload Infra</td><td>dinaxymon[.]mom</td><td><button class="ctrl-btn copy-btn" data-copy="dinaxymon[.]mom">Copy</button></td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div class="code-box">
-              <div class="code-head"><span>Shodan SSL Certificate CN Hunting Query</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div>
-              <pre>ssl.cert.subject.cn:"dinaxymon.mom" -org:"Cloudflare" -org:"DDoS-Guard"</pre>
-            </div>
-            <div class="code-box">
-              <div class="code-head"><span>PowerShell Triage Hash Verification</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div>
-              <pre>Get-FileHash -Path ".\\Setup.exe" -Algorithm SHA256</pre>
-            </div>
-          `
+          html: `<div dir="ltr" style="display:flex;flex-direction:column;gap:18px;text-align:left"><p><strong>Analyst:</strong> Mohamed Eldsoky · <strong>Date:</strong> December 17, 2026 · <strong>Malware:</strong> trojan.wingo/stealer · <strong>C2 at test time:</strong> HTTP 520 · <strong>Vector:</strong> Trojanized game repacks</p><div><h4>Risk Summary</h4><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Risk factor</th><th>Rating</th><th>Analytical basis</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">Severity</td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Hybrid Analysis threat score 100/100; information stealer (41/66 VT detections).</td></tr><tr><td style="overflow-wrap:anywhere">Confidence</td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Multi-vendor AV consensus (13–44 detections across artifacts), sandbox telemetry and packet capture.</td></tr><tr><td style="overflow-wrap:anywhere">Data at risk</td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Browser-stored credentials, session cookies/tokens, account identifiers, host configuration.</td></tr><tr><td style="overflow-wrap:anywhere">Active C2</td><td style="overflow-wrap:anywhere">LOW (at analysis)</td><td style="overflow-wrap:anywhere">Origin behind Cloudflare returned HTTP 520; infrastructure may be reactivated.</td></tr><tr><td style="overflow-wrap:anywhere">Exposure scope</td><td style="overflow-wrap:anywhere">BROAD (potential)</td><td style="overflow-wrap:anywhere">One analysis host; cracked-game portals imply wider opportunistic targeting.</td></tr></tbody></table></div></div><div><h4>Executive Summary</h4><p>This report documents an active malware distribution campaign using trojanized video game installers to deliver an information stealer classified as trojan.wingo/stealer (41/66 detections on VirusTotal). Sandbox execution (Hybrid Analysis 100/100) showed the payload extracting three additional malicious artifacts, including a DLL masquerading as .exe (ppbyeb.exe), sending an HTTP POST check-in to dinaxymon[.]mom with the non-standard User-Agent swuiespaeght, and contacting ctom42[.]tattoo.</p><p>Infrastructure pivoting surfaced three potentially related domains (fruit9[.]wiki, debugfix[.]onl, m1xed[.]onl). Packet capture showed a direct TCP conversation (13 packets / 830 bytes) with the pivot IP 95[.]129[.]232[.]112 (AS57724, DDoS-Guard). Because DDoS-Guard and Cloudflare are shared CDN edges, controls must target domains, hashes and behavior rather than CDN IPs.</p></div><div><h4>Scope and Methodology</h4><p>The investigation began from reputation and network-telemetry analysis of 95[.]129[.]232[.]112 using RIPEstat, WHOIS/RDAP, Nmap, AbuseIPDB and VirusTotal graphs. A malicious Setup.exe was isolated and analyzed by sandbox detonation and isolated local monitoring.</p><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">VirusTotal / Graph</td><td style="overflow-wrap:anywhere">AV verdicts, domain reputation, registrar data, relationship pivoting</td></tr><tr><td style="overflow-wrap:anywhere">Hybrid Analysis</td><td style="overflow-wrap:anywhere">Sandbox detonation, dropped files, HTTP/DNS telemetry</td></tr><tr><td style="overflow-wrap:anywhere">Wireshark &amp; Process Monitor</td><td style="overflow-wrap:anywhere">Packet capture and process tree</td></tr><tr><td style="overflow-wrap:anywhere">RIPEstat &amp; WHOIS/RDAP</td><td style="overflow-wrap:anywhere">ASN ownership and registration timelines</td></tr><tr><td style="overflow-wrap:anywhere">AbuseIPDB &amp; urlquery.net</td><td style="overflow-wrap:anywhere">IP abuse history and passive web intelligence</td></tr></tbody></table></div></div><div><h4>Campaign Timeline</h4><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Date (UTC)</th><th>Observed event</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">2024-07-01</td><td style="overflow-wrap:anywhere">First observed BGP announcement for 95[.]129[.]232[.]0/24 (AS57724).</td></tr><tr><td style="overflow-wrap:anywhere">2026-01-10</td><td style="overflow-wrap:anywhere">Legitimate tolstoycomments widget loading from the pivot IP on gamdie[.]com (shared CDN).</td></tr><tr><td style="overflow-wrap:anywhere">2026-11-02</td><td style="overflow-wrap:anywhere">Early setup.exe (2/71) communicating with the pivot IP (link unconfirmed).</td></tr><tr><td style="overflow-wrap:anywhere">2026-11-19</td><td style="overflow-wrap:anywhere">First bundled-file artifacts associated with the root Setup.exe.</td></tr><tr><td style="overflow-wrap:anywhere">2026-11-27</td><td style="overflow-wrap:anywhere">Second setup.exe sample, 3/68 detections.</td></tr><tr><td style="overflow-wrap:anywhere">2026-12-08</td><td style="overflow-wrap:anywhere">fruit9[.]wiki registered via Namecheap.</td></tr><tr><td style="overflow-wrap:anywhere">2026-12-13</td><td style="overflow-wrap:anywhere">Latest AbuseIPDB report on the pivot IP (port scan; 4% confidence, 9 reports).</td></tr><tr><td style="overflow-wrap:anywhere">2026-12-14</td><td style="overflow-wrap:anywhere">dinaxymon[.]mom registered via Hosting Concepts B.V.</td></tr><tr><td style="overflow-wrap:anywhere">2026-12-16</td><td style="overflow-wrap:anywhere">mixtier15.exe and an unnamed executable first scanned on VirusTotal.</td></tr><tr><td style="overflow-wrap:anywhere">2026-12-17</td><td style="overflow-wrap:anywhere">ppbyeb.exe scanned; sandbox and packet capture correlation completed.</td></tr></tbody></table></div></div><div><h4>Infrastructure Analysis</h4><p>Cloudflare (AS13335) proxies ctom42[.]tattoo and dinaxymon[.]mom; DDoS-Guard (AS57724, Rostov-on-Don) operates the pivot IP. <strong>Do not block CDN IPs:</strong> they host unrelated legitimate services. Enforce at DNS / TLS SNI / HTTP Host and file-hash layers.</p><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Domain</th><th>VT</th><th>Registration</th><th>Assessed role</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">ctom42[.]tattoo</td><td style="overflow-wrap:anywhere">14–15 / 92–93</td><td style="overflow-wrap:anywhere">Not available</td><td style="overflow-wrap:anywhere">C2 / distribution (High; BitDefender, ESET, Kaspersky, Sophos)</td></tr><tr><td style="overflow-wrap:anywhere">dinaxymon[.]mom</td><td style="overflow-wrap:anywhere">13 / 92</td><td style="overflow-wrap:anywhere">2026-12-14, Registrar.eu</td><td style="overflow-wrap:anywhere">Active C2 check-in via HTTP POST (High)</td></tr><tr><td style="overflow-wrap:anywhere">fruit9[.]wiki</td><td style="overflow-wrap:anywhere">16 / 92</td><td style="overflow-wrap:anywhere">2026-12-08, Namecheap</td><td style="overflow-wrap:anywhere">Likely campaign infrastructure (High)</td></tr><tr><td style="overflow-wrap:anywhere">debugfix[.]onl</td><td style="overflow-wrap:anywhere">12 / 92</td><td style="overflow-wrap:anywhere">Not available</td><td style="overflow-wrap:anywhere">Suspicious related; block and monitor (Medium-High)</td></tr><tr><td style="overflow-wrap:anywhere">m1xed[.]onl</td><td style="overflow-wrap:anywhere">12 / 92</td><td style="overflow-wrap:anywhere">Not available</td><td style="overflow-wrap:anywhere">Suspicious related, shared .onl pattern (Medium-High)</td></tr></tbody></table></div><p><strong>Monitor only:</strong> rpc[.]mevblocker[.]io (5/92), an Ethereum MEV-protection endpoint; link to the stealer unconfirmed.</p><p><strong>Excluded benign traffic:</strong> accounts.google.com, assets.msn.com, atm.teams.mira.tm.svc.cloud.microsoft, play.google.com, www.gstatic.com.</p></div><div><h4>Malware and Behavioral Analysis</h4><p><strong>Root sample:</strong> Setup.exe, 6.10 MiB PE executable (tagged obfuscated). Distributed as a cracked-game installer; unpacks at runtime, drops three binaries and starts HTTP/DNS C2 traffic.</p><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>SHA-256</th><th>File</th><th>Type</th><th>VT</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">28660f7ab5e3e4621d501b1534766617fc07e66d4467214b3a1abccbaf2568ef</td><td style="overflow-wrap:anywhere">mixtier15.exe</td><td style="overflow-wrap:anywhere">Win32 EXE</td><td style="overflow-wrap:anywhere">35 / 63</td></tr><tr><td style="overflow-wrap:anywhere">68362c27f4678003396d2ed584bfd3c478ab0bd27dd507e49a96760eb6eb5024</td><td style="overflow-wrap:anywhere">ppbyeb.exe</td><td style="overflow-wrap:anywhere">DLL disguised as .exe</td><td style="overflow-wrap:anywhere">35 / 63</td></tr><tr><td style="overflow-wrap:anywhere">2131e5d02c366100efd0adf3d6f93d434b8b9f5c10165fe198d5250051795161</td><td style="overflow-wrap:anywhere">Unnamed</td><td style="overflow-wrap:anywhere">Win32 EXE</td><td style="overflow-wrap:anywhere">44 / 69</td></tr></tbody></table></div><p><strong>Masquerading (T1036):</strong> ppbyeb.exe is structurally a DLL with an .exe extension, a pattern used to evade extension-based monitoring or support side-loading.</p><div class="code-box"><div class="code-head"><span>Execution chain</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div><pre>Setup.exe
+└── Setup.tmp
+    ├── cls-lolz_x64.exe  (~1.3 GB, FreeArc LOLZ LZMA filter)
+    └── cls-srep_x64.exe  (~6.0 GB peak, FreeArc SuperREP filter)</pre></div><p>These are standard compression utilities found in legitimate repacks, so the high memory use is expected. Do not treat cls-lolz_x64.exe or cls-srep_x64.exe as indicators without checking the parent hash or execution context.</p><div class="code-box"><div class="code-head"><span>C2 check-in</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div><pre>POST / HTTP/1.1
+Connection: Keep-Alive
+User-Agent: swuiespaeght
+Content-Length: 835
+Host: dinaxymon[.]mom</pre></div><p>No Accept, Accept-Language or Content-Type headers, indicating programmatic WinHTTP/WinINet use. The 835-byte body is consistent with a host-profiling beacon, not bulk exfiltration.</p><p><strong>Impact assessment:</strong> consistent with the family behavior, treat Chromium credentials, cookies, extensions and Google account identifiers on any host that ran Setup.exe as potentially compromised.</p></div><div><h4>MITRE ATT&amp;CK Mapping</h4><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Tactic</th><th>Technique</th><th>Evidence</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">Execution</td><td style="overflow-wrap:anywhere">T1204.002 Malicious File</td><td style="overflow-wrap:anywhere">Trojanized Setup.exe was executed. No specific Initial Access technique is established.</td></tr><tr><td style="overflow-wrap:anywhere">Defense Evasion</td><td style="overflow-wrap:anywhere">T1036 Masquerading</td><td style="overflow-wrap:anywhere">ppbyeb.exe is a DLL with an .exe extension.</td></tr><tr><td style="overflow-wrap:anywhere">Command &amp; Control</td><td style="overflow-wrap:anywhere">T1071.001 Web Protocols</td><td style="overflow-wrap:anywhere">HTTP POST check-in to dinaxymon[.]mom with custom User-Agent.</td></tr></tbody></table></div><p>Not retained: T1082 / T1016, T1555.003 and T1041, as this detonation does not prove discovery, credential access or exfiltration. T1027 stays provisional pending static analysis.</p></div><div><h4>Indicators of Compromise</h4><div class="ioc-wrap"><table class="ioc-table"><thead><tr><th>Type</th><th>Value (defanged)</th><th>Confidence</th><th>Action</th></tr></thead><tbody><tr><td style="overflow-wrap:anywhere">SHA-256</td><td style="overflow-wrap:anywhere">9bc9c1532475ab6cf77da13eb18df119af342b99a3bc8d49390ee20bbc5b8f2d <button class="ctrl-btn copy-btn" type="button" data-copy="9bc9c1532475ab6cf77da13eb18df119af342b99a3bc8d49390ee20bbc5b8f2d">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block / Hunt (Setup.exe)</td></tr><tr><td style="overflow-wrap:anywhere">SHA-256</td><td style="overflow-wrap:anywhere">28660f7ab5e3e4621d501b1534766617fc07e66d4467214b3a1abccbaf2568ef <button class="ctrl-btn copy-btn" type="button" data-copy="28660f7ab5e3e4621d501b1534766617fc07e66d4467214b3a1abccbaf2568ef">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block / Hunt (mixtier15.exe)</td></tr><tr><td style="overflow-wrap:anywhere">SHA-256</td><td style="overflow-wrap:anywhere">68362c27f4678003396d2ed584bfd3c478ab0bd27dd507e49a96760eb6eb5024 <button class="ctrl-btn copy-btn" type="button" data-copy="68362c27f4678003396d2ed584bfd3c478ab0bd27dd507e49a96760eb6eb5024">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block / Hunt (ppbyeb.exe)</td></tr><tr><td style="overflow-wrap:anywhere">SHA-256</td><td style="overflow-wrap:anywhere">2131e5d02c366100efd0adf3d6f93d434b8b9f5c10165fe198d5250051795161 <button class="ctrl-btn copy-btn" type="button" data-copy="2131e5d02c366100efd0adf3d6f93d434b8b9f5c10165fe198d5250051795161">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block / Hunt (Unnamed EXE)</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">ctom42[.]tattoo <button class="ctrl-btn copy-btn" type="button" data-copy="ctom42[.]tattoo">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block (DNS / Proxy / Firewall)</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">dinaxymon[.]mom <button class="ctrl-btn copy-btn" type="button" data-copy="dinaxymon[.]mom">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block (DNS / Proxy / Firewall)</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">fruit9[.]wiki <button class="ctrl-btn copy-btn" type="button" data-copy="fruit9[.]wiki">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Block (DNS / Proxy / Firewall)</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">debugfix[.]onl <button class="ctrl-btn copy-btn" type="button" data-copy="debugfix[.]onl">Copy</button></td><td style="overflow-wrap:anywhere">MEDIUM-HIGH</td><td style="overflow-wrap:anywhere">Block + Investigate</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">m1xed[.]onl <button class="ctrl-btn copy-btn" type="button" data-copy="m1xed[.]onl">Copy</button></td><td style="overflow-wrap:anywhere">MEDIUM-HIGH</td><td style="overflow-wrap:anywhere">Block + Investigate</td></tr><tr><td style="overflow-wrap:anywhere">Domain</td><td style="overflow-wrap:anywhere">rpc[.]mevblocker[.]io</td><td style="overflow-wrap:anywhere">LOW</td><td style="overflow-wrap:anywhere">Monitor only</td></tr><tr><td style="overflow-wrap:anywhere">User-Agent</td><td style="overflow-wrap:anywhere">swuiespaeght <button class="ctrl-btn copy-btn" type="button" data-copy="swuiespaeght">Copy</button></td><td style="overflow-wrap:anywhere">HIGH</td><td style="overflow-wrap:anywhere">Alert / Detection rule</td></tr><tr><td style="overflow-wrap:anywhere">IP (CDN)</td><td style="overflow-wrap:anywhere">95[.]129[.]232[.]112 and Cloudflare IPs</td><td style="overflow-wrap:anywhere">Context only</td><td style="overflow-wrap:anywhere">Hunt; do not block</td></tr></tbody></table></div></div><div><h4>Detection Rules (proposed, test before production)</h4><div class="code-box"><div class="code-head"><span>Suricata</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div><pre>alert http $HOME_NET any -&gt; $EXTERNAL_NET any (msg:"MALWARE Suspected trojan.wingo/stealer Check-In - Custom UA swuiespaeght"; flow:established,to_server; http.method; content:"POST"; http.user_agent; content:"swuiespaeght"; nocase; bsize:12; classtype:trojan-activity; sid:9000001; rev:1;)
+alert dns $HOME_NET any -&gt; any any (msg:"MALWARE Suspected Stealer C2 Domain dinaxymon.mom"; dns.query; content:"dinaxymon.mom"; nocase; endswith; classtype:trojan-activity; sid:9000002; rev:1;)
+alert dns $HOME_NET any -&gt; any any (msg:"MALWARE Suspected Stealer Domain ctom42.tattoo"; dns.query; content:"ctom42.tattoo"; nocase; endswith; classtype:trojan-activity; sid:9000003; rev:1;)</pre></div><div class="code-box"><div class="code-head"><span>Sigma (proxy logs)</span><button class="ctrl-btn copy-code-btn" type="button">Copy</button></div><pre>title: Suspicious HTTP User-Agent swuiespaeght (trojan.wingo/stealer)
+status: experimental
+description: Detects HTTP check-in traffic using the User-Agent observed in the dinaxymon.mom campaign.
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: 'swuiespaeght'
+  condition: selection
+falsepositives:
+  - Unknown
+level: high</pre></div><p><strong>Planned:</strong> a Sysmon Event ID 7 rule for DLLs loaded from .exe files, and YARA rules once the dropped payloads are unpacked.</p></div><div><h4>Gaps and Limitations</h4><p>The C2 origin returned HTTP 520, so post-check-in commands were not observed.</p><p>The embedded certificate has not been extracted and the 835-byte POST body not decrypted.</p><p>Enrichment relies on free intelligence tiers; commercial telemetry may reveal more clusters.</p></div><div><h4>Recommendations</h4><p>1. Block the five domains and four hashes across EDR, web gateway and DNS firewall.<br>2. Do not block shared Cloudflare or DDoS-Guard IPs.<br>3. Hunt DNS, proxy, firewall and EDR logs for the domains, the User-Agent and connections to the pivot IP tied to installer execution.<br>4. Isolate any host that ran Setup.exe, revoke sessions and tokens, and rotate browser-stored passwords.<br>5. Track the related domains for DNS changes or C2 reactivation.<br>6. Share hashes and domains with abuse.ch and finish static analysis.</p></div><div><h4>Analysis References</h4><p><a href="https://hybrid-analysis.com/sample/9BC9C1532475AB6CF77DA13EB18DF119AF342B99A3BC8D49390EE20BBC5B8F2D" target="_blank" rel="noopener noreferrer">Hybrid Analysis report</a><br><a href="https://www.virustotal.com/gui/file/9bc9c1532475ab6cf77da13eb18df119af342b99a3bc8d49390ee20bbc5b8f2d" target="_blank" rel="noopener noreferrer">VirusTotal report</a><br><a href="https://app.any.run/browses/cf55e699-519c-4a5b-979e-678cc27d35d3/" target="_blank" rel="noopener noreferrer">ANY.RUN session</a></p><p>Prepared strictly for defensive threat-intelligence, incident-response and educational purposes.</p></div></div>`
         },
         {
           id: 'r2',
@@ -1940,89 +1930,9 @@ LIMIT 100</pre>
           category: 'DFIR / PCAP',
           tlp: 'TLP:CLEAR',
           severity: 'High',
-          url: '',
+          url: 'https://medium.com/@eldsoky/soc344-post-exploitation-edr-tampering-via-edr-freeze1-2f28116870c4',
           html: `
             <p>Technical analysis of user-mode defense evasion targeting EDR telemetry pipelines via process/thread suspension indicators (<code>MITRE T1562.001</code>). Focuses on detection telemetry using Sysmon Event IDs <code>1</code> (Process Creation) and <code>10</code> (ProcessAccess) alongside defensive hardening takeaways.</p>
-          `
-        },
-        {
-          id: 'r3',
-          code: 'RPT-WAZUH-01',
-          date: '2026',
-          title: 'Automating Incident Response: Real-Time Wazuh SIEM Pipeline',
-          category: 'SIEM & Detection',
-          tlp: 'Medium ↗',
-          severity: '',
-          url: 'https://medium.com/@eldsoky/automating-incident-response-a-wazuh-siem-pipeline-that-detects-and-blocks-attacks-in-real-time-4d708c37e0c9',
-          html: `<p>End-to-end walkthrough of building a centralized Wazuh SIEM pipeline with threat intelligence enrichment and automated active response blocking.</p>`
-        },
-        {
-          id: 'r4',
-          code: 'RPT-SPLUNK-01',
-          date: '2026',
-          title: 'From Failed Logins to Root Attempts: Splunk Detections for SSH & Sudo Abuse',
-          category: 'SIEM & Detection',
-          tlp: 'Medium ↗',
-          severity: '',
-          url: 'https://medium.com/@eldsoky/from-failed-logins-to-root-attempts-building-splunk-detections-for-ssh-compromise-and-sudo-abuse-4b7a81322ddd',
-          html: `<p>Detection engineering write-up covering regex extraction, threshold tuning, and real-time SPL alerting for Linux SSH brute force and sudo abuse.</p>`
-        },
-        {
-          id: 'r5',
-          code: 'RPT-QRADAR-01',
-          date: '2026',
-          title: 'QRadar 101 Walkthrough: Forensics & Threat Detection',
-          category: 'SIEM & Detection',
-          tlp: 'Medium ↗',
-          severity: '',
-          url: 'https://medium.com/@eldsoky/qradar101-walkthrough-forensics-threat-detection-1e6037fce0da',
-          html: `<p>Structured QRadar SIEM investigation using Ariel Query Language (AQL) to correlate events, isolate IOCs, and map the complete attack timeline.</p>`
-        },
-        {
-          id: 'r6',
-          code: 'RPT-PCAP-01',
-          date: '2026-08',
-          title: 'Malware Traffic Analysis ("IT\'S A TRAP!"): Lumma Stealer C2 Investigation',
-          category: 'DFIR / PCAP',
-          tlp: 'TLP:CLEAR',
-          severity: '',
-          url: '',
-          html: `<p>Wireshark PCAP investigation dissecting HTTP/TLS beacons, DNS resolution sequences, C2 indicators, and payload transfer artifacts for Lumma Stealer (<code>MITRE T1071.001</code>).</p>`
-        },
-        {
-          id: 'r7',
-          code: 'RPT-ARCH-01',
-          date: '2026-09',
-          title: 'SPAN vs. TAP Network Monitoring Architecture (Enterprise Banking)',
-          category: 'Architecture',
-          tlp: 'TLP:CLEAR',
-          severity: '',
-          url: '',
-          html: `
-            <p>Technical comparison of switch port mirroring (SPAN — risk of oversubscription, buffer drops, CRC stripping, management overhead) versus passive optical/copper Network TAP (full-duplex wire-speed capture, zero packet loss, air-gapped out-of-band integrity).</p>
-            <div>
-              <h4>Architecture Comparison Diagram</h4>
-              <div class="svg-box">
-                <svg viewBox="0 0 760 140" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
-                  <style>.bx{fill:#151B22;stroke:#323E4E;stroke-width:1.2}.bxa{fill:#151B22;stroke:#D99B38;stroke-width:1.3}.tx{fill:#E6EDF3;font-family:'IBM Plex Mono',monospace;font-size:10px;text-anchor:middle}.ts{fill:#8B949E;font-family:'IBM Plex Mono',monospace;font-size:9px;text-anchor:middle}</style>
-                  <text x="180" y="18" class="ts">A. CORE SWITCH → SPAN (CONTESTED MIRROR)</text>
-                  <rect x="20" y="34" width="110" height="40" rx="4" class="bx"/><text x="75" y="58" class="tx">Core Traffic</text>
-                  <line x1="130" y1="54" x2="170" y2="54" stroke="#58A6FF" stroke-width="1.5"/>
-                  <rect x="170" y="34" width="140" height="40" rx="4" class="bxa"/><text x="240" y="52" class="tx">Core Switch</text><text x="240" y="66" class="ts">Buffer Drop Risk</text>
-                  <line x1="240" y1="74" x2="240" y2="98" stroke="#E05A5A" stroke-width="1.5" stroke-dasharray="4 2"/>
-                  <rect x="170" y="98" width="140" height="32" rx="4" class="bx"/><text x="240" y="118" class="tx">IDS / NDR Sensor</text>
-                  <line x1="380" y1="10" x2="380" y2="132" stroke="#222B35" stroke-width="1"/>
-                  <text x="570" y="18" class="ts">B. INLINE PASSIVE TAP → SENSORS</text>
-                  <rect x="415" y="34" width="100" height="40" rx="4" class="bx"/><text x="465" y="58" class="tx">Core A</text>
-                  <line x1="515" y1="54" x2="535" y2="54" stroke="#3FB950" stroke-width="1.5"/>
-                  <rect x="535" y="34" width="90" height="40" rx="4" class="bxa"/><text x="580" y="52" class="tx">Passive TAP</text><text x="580" y="66" class="ts">Zero Loss</text>
-                  <line x1="625" y1="54" x2="645" y2="54" stroke="#3FB950" stroke-width="1.5"/>
-                  <rect x="645" y="34" width="95" height="40" rx="4" class="bx"/><text x="692" y="58" class="tx">Core B</text>
-                  <line x1="580" y1="74" x2="580" y2="98" stroke="#3FB950" stroke-width="1.5"/>
-                  <rect x="505" y="98" width="150" height="32" rx="4" class="bx"/><text x="580" y="118" class="tx">IDS / NDR / SIEM</text>
-                </svg>
-              </div>
-            </div>
           `
         },
         {
@@ -2033,7 +1943,7 @@ LIMIT 100</pre>
           category: 'Architecture',
           tlp: 'TLP:CLEAR',
           severity: '',
-          url: '',
+          url: 'https://medium.com/@eldsoky/understanding-gigamon-the-bridge-between-network-infrastructure-and-deep-observability-45309387542c',
           html: `<p>Architectural breakdown of network packet brokers (NPBs), traffic aggregation, packet deduplication, SSL/TLS decryption offloading, and feeding clean observability pipelines into SIEM/NDR sensors.</p>`
         }
       ];
