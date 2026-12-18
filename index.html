@@ -1519,6 +1519,11 @@
               <input id="senderName" class="form-input" type="text" required placeholder="Your Name / Team" />
             </div>
             <div class="form-group">
+              <label class="form-label" for="senderEmail" data-i18n="lbl_email">Your Email</label>
+              <input id="senderEmail" class="form-input" type="email" required dir="ltr" placeholder="you@example.com" />
+            </div>
+            <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+            <div class="form-group">
               <label class="form-label" for="topicSelect" data-i18n="lbl_topic">Topic</label>
               <select id="topicSelect" class="form-select">
                 <option value="Research Collaboration">Research Collaboration</option>
@@ -1531,7 +1536,8 @@
               <label class="form-label" for="senderMsg" data-i18n="lbl_msg">Message</label>
               <textarea id="senderMsg" class="form-textarea" required placeholder="Share details about the research, rule, or advisory..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" data-i18n="btn_compose">Compose Email ↗</button>
+            <button type="submit" class="btn btn-primary" data-i18n="btn_compose">Send Message</button>
+            <p id="formStatus" role="status" aria-live="polite" style="margin:10px 0 0"></p>
           </form>
         </div>
       </div>
@@ -1568,6 +1574,7 @@
       <div id="modalBody" class="modal-body"></div>
       <div class="modal-footer">
         <div id="modalLinks" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        <button id="copyReportLink" class="ctrl-btn no-print" type="button">Copy Link</button>
         <button id="printReport" class="ctrl-btn no-print" type="button" onclick="window.print()">Print Report</button>
       </div>
     </div>
@@ -1634,7 +1641,8 @@
           lbl_name: 'Name',
           lbl_topic: 'Topic',
           lbl_msg: 'Message',
-          btn_compose: 'Compose Email ↗',
+          btn_compose: 'Send Message',
+          lbl_email: 'Your Email',
           copied: 'Copied to clipboard'
         },
         ar: {
@@ -1687,7 +1695,8 @@
           lbl_name: 'الاسم',
           lbl_topic: 'الموضوع',
           lbl_msg: 'الرسالة',
-          btn_compose: 'إنشاء رسالة بريد ↗',
+          btn_compose: 'إرسال الرسالة',
+          lbl_email: 'بريدك الإلكتروني',
           copied: 'تم النسخ'
         }
       };
@@ -2039,10 +2048,13 @@ level: high</pre></div><p><strong>Planned:</strong> a Sysmon Event ID 7 rule for
         backdrop.classList.add('open');
         document.body.classList.toggle('report-open', type === 'report');
         document.getElementById('printReport').hidden = type !== 'report';
+        document.getElementById('copyReportLink').hidden = type !== 'report';
+        if (type === 'report') history.replaceState(null, '', '#' + reportSlug(item));
         document.body.style.overflow = 'hidden';
       }
 
       function closeModal() {
+        if (location.hash.startsWith('#report-')) history.replaceState(null, '', location.pathname + location.search);
         document.body.classList.remove('report-open');
         backdrop.classList.remove('open');
         document.body.style.overflow = '';
@@ -2177,16 +2189,47 @@ level: high</pre></div><p><strong>Planned:</strong> a Sysmon Event ID 7 rule for
       mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
       mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.remove('open')));
 
-      document.getElementById('contactForm').addEventListener('submit', e => {
+      document.getElementById('contactForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const name = document.getElementById('senderName').value.trim();
-        const topic = document.getElementById('topicSelect').value;
-        const msg = document.getElementById('senderMsg').value.trim();
-        window.location.href = `mailto:eldsoky8855@gmail.com?subject=${encodeURIComponent(`[ELDSOKY.SEC] ${topic} — ${name}`)}&body=${encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${msg}`)}`;
+        const form = e.target, status = document.getElementById('formStatus'), btn = form.querySelector('[type="submit"]');
+        const val = id => document.getElementById(id).value.trim();
+        const ar = document.documentElement.lang === 'ar';
+        btn.disabled = true;
+        status.textContent = ar ? 'جاري الإرسال...' : 'Sending...';
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/eldsoky8855@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name: val('senderName'), email: val('senderEmail'), topic: val('topicSelect'), message: val('senderMsg'), _subject: `[ELDSOKY.SEC] ${val('topicSelect')} — ${val('senderName')}`, _honey: val('hp') })
+          });
+          const data = await res.json();
+          if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+          form.reset();
+          status.textContent = ar ? 'تم إرسال رسالتك.' : 'Your message was sent.';
+        } catch (err) {
+          status.textContent = ar ? 'لم يتم الإرسال. راسلني على eldsoky8855@gmail.com' : 'Not sent. Please email eldsoky8855@gmail.com';
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       renderProjects();
       renderReports();
+
+      /* Direct links to reports */
+      function reportSlug(r) { return 'report-' + r.code.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+      function openFromHash() {
+        const r = REPORTS.find(x => '#' + reportSlug(x) === location.hash.toLowerCase());
+        if (r) openDossier('report', r.id);
+      }
+      window.addEventListener('hashchange', openFromHash);
+      document.getElementById('copyReportLink').addEventListener('click', async e => {
+        const btn = e.currentTarget;
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Copied'; }
+        catch (err) { btn.textContent = 'Copy from address bar'; }
+        setTimeout(() => btn.textContent = 'Copy Link', 1500);
+      });
+      openFromHash();
     })();
   </script>
 </body>
