@@ -1222,6 +1222,18 @@
     .status-dot { width:8px; height:8px; flex-shrink:0; border-radius:50%; background:var(--accent-emerald); box-shadow:0 0 8px var(--accent-emerald); }
     .hero-headline { font-size:clamp(2.3rem,6vw,3.8rem); font-weight:700; line-height:1.15; }
     .hero-roles { display:block; margin-top:6px; font-family:var(--font-mono); font-size:clamp(.82rem,1.4vw,.98rem); font-weight:600; line-height:1.6; color:var(--accent-amber); }
+  
+    @media print {
+      body.report-open { overflow:visible !important; }
+      body.report-open > *:not(.modal-backdrop) { display:none !important; }
+      body.report-open .modal-backdrop.open { display:block !important; position:static; padding:0; background:none; backdrop-filter:none; }
+      body.report-open .modal-dialog { max-width:none; max-height:none; overflow:visible; border:0; box-shadow:none; }
+      body.report-open .modal-body { display:block; overflow:visible; }
+      body.report-open .modal-body > * { margin-bottom:18px; }
+      body.report-open .modal-close, body.report-open .modal-footer, body.report-open .copy-btn, body.report-open .copy-code-btn { display:none !important; }
+      body.report-open pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+      body.report-open tr { break-inside:avoid; }
+    }
   </style>
 </head>
 <body>
@@ -1246,7 +1258,7 @@
       </nav>
 
       <div class="header-controls">
-        <button id="searchShortcutBtn" class="ctrl-btn" type="button" title="Search (/)" aria-label="Focus search">/</button>
+        <button id="searchShortcutBtn" class="ctrl-btn" type="button" title="Search (/)" aria-label="Focus search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:block"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">عربي</button>
         <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle color theme">☀</button>
         <button id="mobileMenuBtn" class="ctrl-btn mobile-menu-btn" type="button" aria-label="Toggle menu">≡</button>
@@ -1287,7 +1299,6 @@
         <div class="hero-actions">
           <a href="#reports" class="btn btn-primary" data-i18n="cta_reports">Explore Reports</a>
           <a href="#projects" class="btn" data-i18n="cta_projects">View Labs &amp; Code</a>
-          <button id="printBtn" class="btn btn-ghost" type="button" data-i18n="cta_print">Print Dossier</button>
         </div>
 
         <div class="meta-strip">
@@ -1557,7 +1568,7 @@
       <div id="modalBody" class="modal-body"></div>
       <div class="modal-footer">
         <div id="modalLinks" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
-        <button class="ctrl-btn no-print" type="button" onclick="window.print()">Print Dossier</button>
+        <button id="printReport" class="ctrl-btn no-print" type="button" onclick="window.print()">Print Report</button>
       </div>
     </div>
   </div>
@@ -2026,10 +2037,13 @@ level: high</pre></div><p><strong>Planned:</strong> a Sysmon Event ID 7 rule for
         const links = type === 'project' ? (item.links || []) : (item.url ? [{ label: 'Open External ↗', url: item.url }] : []);
         document.getElementById('modalLinks').innerHTML = links.map(l => `<a class="ctrl-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('');
         backdrop.classList.add('open');
+        document.body.classList.toggle('report-open', type === 'report');
+        document.getElementById('printReport').hidden = type !== 'report';
         document.body.style.overflow = 'hidden';
       }
 
       function closeModal() {
+        document.body.classList.remove('report-open');
         backdrop.classList.remove('open');
         document.body.style.overflow = '';
       }
@@ -2157,8 +2171,6 @@ level: high</pre></div><p><strong>Planned:</strong> a Sysmon Event ID 7 rule for
         document.getElementById('projectSearch').scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => document.getElementById('projectSearch').focus(), 250);
       });
-
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
 
       const mobileBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
